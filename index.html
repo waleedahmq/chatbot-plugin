@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:," /> <!-- Add this to prevent favicon error -->
+  <title>Chatbot Widget Test</title>
+  <link rel="stylesheet" href="https://ia-chatbot-plugin.vercel.app/style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>Chatbot Widget Test</h1>
+    <div id="chatbot-container"></div>
+  </div>
+
+  <!-- Load the chatbot script -->
+  <script src="https://ia-chatbot-plugin.vercel.app/chatbot-widget.js?v=778785"></script>
+
+  <!-- Initialize the chatbot -->
+  <script>
+    console.log('Yes', window.initChatbot, window.ChatbotWidget);
+    window.addEventListener('load', () => {
+      if (window.initChatbot) {
+        // Parameters: containerId: chatbot-container, quoteUid: P33TQUCN, quoteTypeId: 3
+        window.initChatbot('chatbot-container', 'P33TQUCN', 3);
+      }
+    });
+  </script>
+
+  <!-- <script type="module">
+    // Import the module
+    import * as ChatbotWidget from "https://ia-chatbot-plugin.vercel.app/chatbot-widget.js";
+
+    console.log('Yes');
+    // Make it available globally
+    window.initChatbot = ChatbotWidget.initChatbot;
+
+    // Initialize after import
+    window.addEventListener('load', () => {
+      if (typeof window.initChatbot === 'function') {
+        window.initChatbot('chatbot-container', 'P33TQUCN', 3);
+      } else {
+        console.error('Chatbot initialization function not found');
+      }
+    });
+  </script> -->
+
+  <!-- <script type="module">
+    // Import the module
+    import "./dist/chatbot-widget.js";
+
+    // Initialize after import
+    window.addEventListener('load', () => {
+      if (typeof window.initChatbot === 'function') {
+        window.initChatbot('chatbot-container', 'P33TQUCN', 3);
+      } else {
+        console.error('Chatbot initialization function not found');
+      }
+    });
+  </script> -->
+</body>
+
+</html>

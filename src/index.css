@@ -1,0 +1,378 @@
+/* All CSS packages are now imported directly in layout.tsx */
+@import "tailwindcss";
+
+@theme {
+  --font-prompt: var(--font-prompt), OpenSans, system-ui, sans-serif;
+  --font-raleway: var(--font-raleway), OpenSans, system-ui, sans-serif;
+  --font-sans: var(--font-prompt), OpenSans, system-ui, sans-serif;
+  --font-serif: var(--font-raleway), OpenSans, system-ui, sans-serif;
+
+  --text-10px: 0.625rem;
+  --text-10px--line-height: 0.759rem;
+  --text-32px: 2rem;
+  --text-32px--line-height: 2.348rem;
+
+  --color-primary: #1d83bc;
+  --color-primary-base: #f9f9f9;
+  --color-primary-light: #edeff8;
+  --color-primary-text: #5d697b;
+  --color-primary-text-disabled: #7F7F7F;
+  --color-primary-header: #29363d;
+  --color-primary-uploadCard: #f1f9ff;
+  --color-primary-table: #9ca3af;
+  --color-primary-extralight: #f5f5f6;
+  --color-primary-lightgray: #5d697b;
+  --color-primary-yellow: #ffff00;
+  --color-primary-darkgray: #333333;
+  --color-primary-darkgray80: #333333cc;
+  --color-primary-darkgray60: #33333399;
+  --color-primary-darkgray40: #33333366;
+  --color-primary-borderBoxDark: #cbcbcb;
+  --color-primary-grayBoxBorderDark: #d6d6d6;
+  --color-primary-red: #fa3c31;
+  --color-primary-animation2: #fd9d98;
+  --color-primary-animation3: #fececb;
+  --color-primary-botBG: #f1f1f1;
+  --color-primary-botText: #585858;
+  --color-primary-orange: #ff7700;
+  
+
+  --color-neutral-800: #5b5f60;
+  --color-neutral-200: #cbcbcb;
+  --color-muted: #7f7f7f;
+
+  --color-success: #10b234;
+
+  --color-whatsappGreen: #45c556;
+
+  --color-secondary: #fe7333;
+  --color-secondary-light: #ff770066;
+
+  --line-clamp-5: 5;
+
+  --z-index-60: 60;
+
+  --background-image-custom-radial: radial-gradient(
+    182% 111.57% at -7.94% -7.88%,
+    rgba(179, 227, 254, 0.2) 0%,
+    rgba(195, 226, 244, 0.17) 25%,
+    rgba(255, 220, 204, 0.05) 75.5%,
+    rgba(255, 220, 204, 0.05) 100%
+  );
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/* Apply cursor pointer to buttons */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Utility to hide scrollbar */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .aa-Panel {
+    z-index: 30 !important;
+  }
+}
+
+@utility h-device {
+  height: calc(var(--vh, 1vh) * 100);
+}
+
+@utility shadow-google-rating-primary {
+  box-shadow: 0 0 7px #fff;
+}
+
+@utility shadow-google-rating-secondary {
+  box-shadow: 0 0 15px lightgrey;
+}
+
+@utility section-banner-alfred {
+  @apply relative w-full mt-10 lg:px-5 h-64;
+}
+
+@utility gradient-box {
+  @apply shadow-md rounded-2xl bg-linear-to-br from-white via-blue-50 to-blue-50;
+}
+
+@utility plans-container {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+@utility otp-input {
+  @apply w-full! sm:w-12!;
+}
+
+@utility marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 2px 5px;
+  font-weight: bold;
+  color: #8400ff;
+  background-color: white;
+  border: 2px solid currentColor;
+  transform: translate(-50%, -50%);
+}
+
+@utility grid-item-full {
+  grid-column: 1 / span 3;
+}
+
+@utility grid-item-auto {
+  grid-column: auto;
+}
+
+@layer utilities {
+  :root {
+    --aa-panel-max-height: 450px !important;
+    --aa-icon-size: 12px !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-raleway), 'OpenSans', 'system-ui', 'sans-serif';
+  }
+  .ais-Pagination .ais-Pagination-list {
+    @apply flex gap-5 m-1;
+  }
+
+  /* .aa-Panel {
+  @apply z-10 !important;
+} */
+
+  .aa-Form {
+    @apply rounded-lg! border-none! h-10! bg-white!;
+  }
+
+  .aa-DetachedSearchButton {
+    @apply rounded-lg! border-none! h-10! bg-white!;
+  }
+
+  .aa-Form:focus-within {
+    @apply shadow-none! ring-1! ring-gray-200!;
+  }
+
+  .react-chatbot-kit-chat-inner-container {
+    @apply z-50! md:py-0! md:pt-0!;
+    @apply md:h-[60vh] h-screen;
+  }
+
+  .react-chatbot-kit-chat-bot-message-arrow {
+    @apply w-0! h-0! border-solid! border-t-8! border-t-transparent! border-b-8! border-b-transparent! border-r-8! absolute! -left-2! top-3!;
+  }
+
+  .react-chatbot-kit-user-chat-message {
+    @apply max-w-[70%]! text-sm!;
+  }
+
+  .react-chatbot-kit-chat-input {
+    @apply outline-hidden! text-[16px]! border-none! z-30!;
+  }
+
+  .react-chatbot-kit-chat-btn-send {
+    @apply rounded-full! transition! duration-[0.3s]! cursor-pointer! bg-no-repeat! text-center! mr-2!;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="white" d="M5 3l-1 1 7 7-7 7 1 1 8-8z"/></svg>') !important;
+    background-position-x: 9px !important;
+    background-position-y: center !important;
+    background-size: 20px !important;
+    width: 35px !important;
+    height: 30px !important;
+  }
+
+  .react-chatbot-kit-chat-btn-send svg {
+    @apply ml-1;
+  }
+
+  .react-chatbot-kit-chat-btn-send-icon {
+    @apply hidden;
+  }
+
+  .aa-Form {
+    @apply rounded-lg! border-none! h-10! bg-white!;
+  }
+
+  .aa-DetachedSearchButton {
+    @apply rounded-lg! border-none! h-10! bg-white!;
+  }
+
+  .aa-Form:focus-within {
+    @apply ring-1! ring-gray-200!;
+  }
+
+  .react-chatbot-kit-user-chat-message {
+    @apply max-w-[70%]!;
+  }
+
+  .react-chatbot-kit-chat-bot-message-container {
+    @apply my-5!;
+  }
+
+  .react-chatbot-kit-chat-input-form {
+    @apply border-t! border-slate-200! px-0! p-1! flex! flex-row! items-center! justify-between! bg-white! gap-1!;
+  }
+
+  .react-chatbot-kit-chat-input {
+    @apply outline-hidden! rounded-none! border-none!;
+  }
+}
+
+@layer utilities {
+  .chatbot-loader-container {
+  }
+  #chatbot-loader #chatbot-loader-dot1 {
+    @apply fill-[#B1E1F9]!;
+  }
+  #chatbot-loader #chatbot-loader-dot2 {
+    @apply fill-[#79D9FC]!;
+  }
+
+  #chatbot-loader #chatbot-loader-dot3 {
+    @apply fill-[#20B5FF]!;
+  }
+
+  @keyframes typing1 {
+    0% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .animate-typing1 {
+    animation: typing1 1s infinite;
+  }
+
+  @keyframes typing2 {
+    0% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .animate-typing2 {
+    animation: typing2 1.5s infinite;
+  }
+
+  @keyframes typing3 {
+    0% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .animate-typing3 {
+    animation: typing3 2s infinite;
+  }
+
+  .instant-chat ol {
+    @apply list-none!;
+  }
+
+  .instant-chat ul {
+    @apply flex! flex-col! gap-3! list-disc! list-inside!;
+  }
+
+  /* .instant-chat li {
+  @apply list-none !important;
+} */
+
+  .instant-chat a {
+    @apply text-primary!;
+  }
+
+  .instant-chat h3 {
+    @apply font-semibold! text-base!;
+  }
+
+  .react-chatbot-kit-chat-container {
+    @apply w-full! z-50! relative! h-[92svh]! md:h-full! bg-white!;
+    overflow-wrap: anywhere !important;
+  }
+
+  .react-chatbot-kit-chat-message-container {
+    @apply flex-1! h-[98svh]! md:h-full! overflow-x-hidden! md:px-4! pb-36! md:pb-24!;
+  }
+
+  #destinationIds .optionListContainer {
+    @apply relative!;
+  }
+}
+
+@layer utilities {
+  input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px white inset; /* Set the background color to white */
+  }
+}
+
+#rfs-btn {
+  border: none !important; /* Removes border */
+  box-shadow: none !important; /* Removes any shadow */
+}
+
+/* Travel Multiselect Dropdown option text color */
+.multiselect-container,
+.multiselect-container .option {
+  @apply font-sans text-primary-darkgray60;
+}
+
+/* Hover and highlighted option styles */
+.multiselect-container .option:hover,
+.multiselect-container .option.highlightOption {
+  @apply text-white;
+}
+
+@media (max-width: 768px) {
+  table {
+    border-spacing: 0 !important;
+  }
+}
