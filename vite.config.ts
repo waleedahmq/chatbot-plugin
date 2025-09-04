@@ -34,4 +34,7 @@ export default defineConfig({
     // Ensure react/react-dom are bundled
     include: ["react", "react-dom", "react-redux"],
   },
+  server: {
+    allowedHosts: ["chatbot-plugin.onrender.com"],
+  },
 });
